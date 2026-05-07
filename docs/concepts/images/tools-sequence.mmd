@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant User
+    participant Agent
+    participant Registry
+    participant Plugin
+    participant Model
+
+    User->>Agent: Send request
+    Agent->>Model: Ask model
+    Model-->>Agent: Tool call
+    Agent->>Registry: Resolve tool name
+    Registry->>Plugin: Execute tool
+    Plugin-->>Agent: Tool result
+    Agent->>Model: Continue with tool result
+    Model-->>Agent: Final answer
+    Agent-->>User: Return response

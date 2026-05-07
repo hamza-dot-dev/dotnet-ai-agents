@@ -1,0 +1,31 @@
+flowchart LR
+    subgraph Ingest[Document Ingestion]
+        D[Source documents]
+        C[Chunking]
+        E[Embeddings]
+        U[Upsert to vector store]
+    end
+
+    subgraph Query[Query time retrieval]
+        Q[User query]
+        QE[Query embedding]
+        S[Vector search]
+        R[Retrieved chunks]
+        A[Agent prompt with context]
+    end
+
+    D --> C --> E --> U
+    Q --> QE --> S --> R --> A
+    U --> S
+
+    style Ingest fill:#f9fbff,stroke:#c7d8ff,stroke-width:1px
+    style Query fill:#f6fff2,stroke:#c7d8a8,stroke-width:1px
+    style D fill:#ffffff,stroke:#8c8c8c
+    style C fill:#ffffff,stroke:#8c8c8c
+    style E fill:#ffffff,stroke:#8c8c8c
+    style U fill:#ffffff,stroke:#8c8c8c
+    style Q fill:#ffffff,stroke:#8c8c8c
+    style QE fill:#ffffff,stroke:#8c8c8c
+    style S fill:#ffffff,stroke:#8c8c8c
+    style R fill:#ffffff,stroke:#8c8c8c
+    style A fill:#eef4ff,stroke:#91c2ff

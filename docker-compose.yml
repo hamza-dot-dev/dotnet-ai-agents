@@ -1,0 +1,64 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: net-agents-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        ollama serve &
+        pid=$$!
+        until ollama list >/dev/null 2>&1; do sleep 2; done
+        ollama pull llama3.1:8b
+        ollama pull nomic-embed-text
+        wait $$pid
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: net-agents-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant-data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 5 bash -c '</dev/tcp/localhost/6333'"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: net-agents-api
+    ports:
+      - "8080:8080"
+    environment:
+      - AI__Provider=Ollama
+      - AI__ChatModel=llama3.1:8b
+      - AI__EmbeddingModel=nomic-embed-text
+      - AI__Endpoint=http://ollama:11434
+      - VectorStore__Provider=Qdrant
+      - VectorStore__Endpoint=http://qdrant:6333
+      - VectorStore__CollectionName=documents
+    depends_on:
+      ollama:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+
+volumes:
+  ollama-data:
+  qdrant-data:

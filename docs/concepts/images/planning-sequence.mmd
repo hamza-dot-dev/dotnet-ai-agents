@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant User
+    participant Agent
+    participant Model
+    participant Tool
+
+    User->>Agent: Send request
+    Agent->>Model: Get response
+    Model-->>Agent: Tool call
+    Agent->>Tool: Execute tool
+    Tool-->>Agent: Tool result
+    Agent->>Model: Re-run with result
+    Model-->>Agent: Final answer
+    Agent-->>User: Return response

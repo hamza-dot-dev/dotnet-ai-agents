@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant User
+    participant Agent
+    participant EmbedSvc as Embedding
+    participant VectorStore
+    participant Model
+
+    User->>Agent: Send query
+    Agent->>Embedding: Create query embedding
+    Embedding-->>Agent: Query vector
+    Agent->>VectorStore: Search top chunks
+    VectorStore-->>Agent: Retrieved documents
+    Agent->>Model: Prompt with context
+    Model-->>Agent: Generated answer
+    Agent-->>User: Return final response

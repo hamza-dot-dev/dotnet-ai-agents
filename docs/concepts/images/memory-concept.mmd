@@ -1,0 +1,21 @@
+flowchart LR
+    User[User message]
+    Agent([Agent])
+    subgraph Memory[Memory types]
+        History[Conversation history]
+        Vector[Vector memory]
+    end
+    Assistant[Assistant response]
+
+    User --> Agent
+    Agent --> History
+    Agent --> Vector
+    History --> Agent
+    Vector --> Agent
+    Agent --> Assistant
+
+    style Agent fill:#eef4ff,stroke:#91c2ff,stroke-width:2px
+    style Memory fill:#f9fbff,stroke:#c7d8ff,stroke-width:1px
+    style History fill:#ffffff,stroke:#8c8c8c
+    style Vector fill:#ffffff,stroke:#8c8c8c
+    style Assistant fill:#f0f0ff,stroke:#7a7aff

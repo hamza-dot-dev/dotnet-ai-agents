@@ -1,0 +1,20 @@
+flowchart LR
+    User[User request]
+    Agent([Agent])
+    Model[Model]
+    Tool[Tool / function]
+    Response[Final response]
+
+    User --> Agent
+    Agent --> Model
+    Model --> Agent
+    Agent --> Tool
+    Tool --> Agent
+    Agent --> Model
+    Model --> Agent
+    Agent --> Response
+
+    style Agent fill:#eef4ff,stroke:#91c2ff,stroke-width:2px
+    style Model fill:#f3f7e8,stroke:#a3c58f
+    style Tool fill:#fff7e6,stroke:#ffc966
+    style Response fill:#f0f0ff,stroke:#7a7aff

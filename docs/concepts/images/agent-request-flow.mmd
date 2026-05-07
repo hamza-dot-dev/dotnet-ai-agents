@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant User
+    participant API
+    participant AgentService
+    participant Provider
+    participant History
+
+    User->>API: Send chat request
+    API->>AgentService: Forward session + message
+    AgentService->>History: Append user message
+    AgentService->>History: Load recent history
+    AgentService->>Provider: Run model chat
+    Provider-->>AgentService: Assistant response
+    AgentService->>History: Save assistant response
+    AgentService-->>API: Return final response
+    API-->>User: HTTP response

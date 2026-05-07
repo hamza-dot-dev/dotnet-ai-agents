@@ -1,0 +1,25 @@
+flowchart LR
+    User[User request]
+    Group([Group agent service])
+    subgraph Personas[Named personas]
+        Research[Research]
+        Operator[Operator]
+        Reviewer[Reviewer]
+    end
+    Assistant[Assistant response]
+
+    User --> Group
+    Group --> Research
+    Group --> Operator
+    Group --> Reviewer
+    Research --> Group
+    Operator --> Group
+    Reviewer --> Group
+    Group --> Assistant
+
+    style Group fill:#eef4ff,stroke:#91c2ff,stroke-width:2px
+    style Personas fill:#f9fbff,stroke:#c7d8ff,stroke-width:1px
+    style Research fill:#ffffff,stroke:#8c8c8c
+    style Operator fill:#ffffff,stroke:#8c8c8c
+    style Reviewer fill:#ffffff,stroke:#8c8c8c
+    style Assistant fill:#f0f0ff,stroke:#7a7aff

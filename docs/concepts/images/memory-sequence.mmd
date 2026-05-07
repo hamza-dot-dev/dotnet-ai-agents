@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant User
+    participant Agent
+    participant History
+    participant Vector
+    participant Model
+
+    User->>Agent: Send message
+    Agent->>History: Append and load recent history
+    Agent->>Vector: Optionally retrieve context
+    Vector-->>Agent: Retrieved documents
+    Agent->>Model: Run model with history + context
+    Model-->>Agent: Assistant response
+    Agent-->>User: Return answer
